@@ -1,0 +1,21 @@
+<ng-container *ngIf="state$ | async as s">
+  <div class="overlay" *ngIf="s.visible">
+    <div class="modal">
+      <div class="iconBox">
+        <mat-icon class="trashIcon">delete_outline</mat-icon>
+      </div>
+
+      <h2 class="title">Confirmar exclusão</h2>
+
+      <p class="subtitle">
+        Deseja realmente apagar o <strong>{{ s.entity }}</strong>:
+        <strong class="name">"{{ s.name }}"</strong>?
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btnCancel" (click)="cancel()">Cancelar</button>
+        <button type="button" class="btnDelete" (click)="confirm()">Apagar</button>
+      </div>
+    </div>
+  </div>
+</ng-container>

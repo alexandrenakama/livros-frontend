@@ -1,0 +1,9 @@
+<div class="toastHost">
+  <div class="toast" *ngFor="let t of toasts$ | async" [class.success]="t.type === 'success'" [class.error]="t.type === 'error'" [class.info]="t.type === 'info'" [class.warning]="t.type === 'warning'">
+    <span class="toastMsg">{{ t.message }}</span>
+
+    <button type="button" class="toastClose" (click)="close(t.id)" aria-label="Fechar">
+      ×
+    </button>
+  </div>
+</div>

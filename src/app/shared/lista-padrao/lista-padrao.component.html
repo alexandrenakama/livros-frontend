@@ -1,0 +1,104 @@
+<section class="pageContainer">
+  <section class="card">
+    <header class="cardHeader">
+      <h2 class="cardTitle">{{ titulo }}</h2>
+    </header>
+
+    <div class="cardBody">
+      <div class="toolbar">
+        <div class="searchBox">
+          <input type="text" [placeholder]="placeholderBusca" [(ngModel)]="termo" (ngModelChange)="onTermoChange($event)" (keyup.enter)="onBuscar()" />
+
+          <button type="button" (click)="onBuscar()">
+            <mat-icon>search</mat-icon>
+          </button>
+        </div>
+
+        <button type="button" class="btnPrimary" (click)="onNovo()">
+          {{ textoBotaoNovo }}
+        </button>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th *ngFor="let col of colunas" [style.width]="col.width || null">
+                <button type="button" class="thBtn" [class.isSortable]="isSortable(col)" (click)="toggleSort(col)" [disabled]="!isSortable(col)">
+                  <span class="thLabel">{{ col.label }}</span>
+
+                  <mat-icon class="thSortIcon" *ngIf="sortField === col.field && sortDir === 'asc'">
+                    keyboard_arrow_down
+                  </mat-icon>
+
+                  <mat-icon class="thSortIcon" *ngIf="sortField === col.field && sortDir === 'desc'">
+                    keyboard_arrow_up
+                  </mat-icon>
+                </button>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of itensPaginados">
+              <td *ngFor="let col of colunas">
+                <ng-container [ngSwitch]="col.type || 'text'">
+                  <span *ngSwitchCase="'badge'" class="badge" [class.badgeSuccess]="getValue(item, campoAtivo)" [class.badgeDanger]="!getValue(item, campoAtivo)">
+                    {{ badgeText(!!getValue(item, campoAtivo)) }}
+                  </span>
+
+                  <div *ngSwitchCase="'actions'" class="actions">
+                    <button type="button" class="btnLight" (click)="editar.emit(item)">
+                      Editar
+                    </button>
+                    <button type="button" class="btnDanger" (click)="apagar.emit(item)">
+                      Apagar
+                    </button>
+                  </div>
+
+                  <span *ngSwitchDefault>
+                    {{ col.field === 'acoes' ? '' : getValue(item, col.field) }}
+                  </span>
+                </ng-container>
+              </td>
+            </tr>
+
+            <tr *ngIf="!itensPaginados || itensPaginados.length === 0">
+              <td class="empty" [attr.colspan]="colunas.length">
+                Nenhum registro encontrado.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footerRow">
+        <span class="tableFooter">
+          {{ footerText }}
+        </span>
+
+        <div class="pagination" *ngIf="totalPages > 1">
+          <button class="pageBtn" (click)="firstPage()" [disabled]="currentPage === 1">
+            «
+          </button>
+
+          <button class="pageBtn" (click)="prevPage()" [disabled]="currentPage === 1">
+            ‹
+          </button>
+
+          <button class="pageBtn" *ngFor="let p of pages" [class.active]="p === currentPage" (click)="goToPage(p)">
+            {{ p }}
+          </button>
+
+          <button class="pageBtn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+            ›
+          </button>
+
+          <button class="pageBtn" (click)="lastPage()" [disabled]="currentPage === totalPages">
+            »
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

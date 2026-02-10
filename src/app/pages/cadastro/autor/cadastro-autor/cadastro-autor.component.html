@@ -1,0 +1,70 @@
+<section class="formPage">
+  <section class="card">
+
+    <header class="cardHeader">
+      <h2 class="cardTitle">
+        {{ isEdit ? 'Editar Autor' : 'Novo Autor' }}
+      </h2>
+    </header>
+
+    <div class="cardBody">
+      <form class="form" [formGroup]="form" (ngSubmit)="save()">
+
+        <!-- GRID -->
+        <div class="grid" [class.gridOne]="!isEdit">
+
+          <!-- CÓDIGO (SÓ NO EDIT) -->
+          <div class="field" *ngIf="isEdit">
+            <label class="label" for="codAu">Código</label>
+
+            <input id="codAu" class="input readonly" type="number" formControlName="codAu" readonly />
+
+            <p class="help helpError" *ngIf="form.get('codAu')?.touched && form.get('codAu')?.invalid">
+              <span *ngIf="form.get('codAu')?.hasError('pattern')">
+                Deve ser inteiro.
+              </span>
+            </p>
+          </div>
+
+          <!-- NOME -->
+          <div class="field">
+            <label class="label" for="nome">Nome</label>
+
+            <input id="nome" class="input" type="text" formControlName="nome" placeholder="Digite o nome do autor" />
+
+            <p class="help helpError" *ngIf="form.get('nome')?.touched && form.get('nome')?.invalid">
+              Nome é obrigatório.
+            </p>
+
+            <p class="help helpError" *ngIf="form.hasError('uniqueNome')">
+              {{ form.getError('uniqueNome') }}
+            </p>
+          </div>
+
+        </div>
+
+        <!-- ATIVO -->
+        <div class="checkRow">
+          <label class="checkCustom">
+            <input type="checkbox" formControlName="ativo" />
+            <span class="box"></span>
+            <span>Ativo</span>
+          </label>
+        </div>
+
+        <!-- AÇÕES -->
+        <div class="actions">
+          <button type="submit" class="btn btnSave" [disabled]="isEdit ? (form.invalid || !form.dirty) : form.invalid" [class.isDisabled]="isEdit ? (form.invalid || !form.dirty) : form.invalid">
+            {{ isEdit ? 'Atualizar' : 'Salvar' }}
+          </button>
+
+          <button type="button" class="btn btnPrimary" (click)="cancel()">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </section>
+</section>

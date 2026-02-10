@@ -1,0 +1,46 @@
+<header class="header">
+  <div class="headerContainer">
+
+    <!-- ESQUERDA: LOGO -->
+    <div class="headerLeft">
+      <a routerLink="/" class="logoLink" aria-label="Ir para Home">
+        <span class="logoText">Biblioteca</span>
+      </a>
+    </div>
+
+    <!-- MEIO: MENUS -->
+    <nav class="headerNav">
+
+      <!-- ===== CADASTROS ===== -->
+      <div class="dropdown">
+        <button class="dropdownTrigger" type="button">
+          <span class="label">Cadastros</span>
+          <mat-icon class="chevronIcon" aria-hidden="true">expand_more</mat-icon>
+        </button>
+
+        <div class="dropdownMenu">
+          <a routerLink="/cadastro/assunto">Assuntos</a>
+          <a routerLink="/cadastro/autor">Autores</a>
+          <a routerLink="/cadastro/livro">Livros</a>
+          <a href="http://localhost:8080/livro-backend-0.0.1-SNAPSHOT/relatorio/livros" target="_blank">
+            Relatório
+          </a>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- DIREITA -->
+    <div class="headerRight">
+      <div class="searchBox">
+        <mat-icon class="searchIcon" aria-hidden="true">search</mat-icon>
+        <input class="searchInput" type="text" placeholder="Pesquisar..." />
+      </div>
+
+      <button class="userBtn" type="button" aria-label="Usuário">
+        <mat-icon aria-hidden="true">account_circle</mat-icon>
+      </button>
+    </div>
+
+  </div>
+</header>

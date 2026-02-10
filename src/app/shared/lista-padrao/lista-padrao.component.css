@@ -1,0 +1,390 @@
+.pageContainer {
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  max-width: var(--container-desktop);
+}
+
+@media (max-width: 640px) {
+  .pageContainer {
+    max-width: var(--container-tablet);
+  }
+}
+
+@media (max-width: 1024px) {
+  .pageContainer {
+    max-width: var(--container-laptop);
+  }
+}
+
+.card {
+  background: var(--color-7);
+  border-radius: 6px;
+  border: 1px solid var(--color-8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.cardHeader {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-8);
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-2);
+  margin: 0;
+}
+
+.cardBody {
+  padding: 14px 16px 18px;
+}
+
+/* ===== Toolbar ===== */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 38px;
+  background: var(--color-7);
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  height: 38px;
+  padding: 0 12px;
+  width: 260px;
+  font-size: 0.875rem;
+  color: var(--color-1);
+  background: transparent;
+}
+
+.searchBox button {
+  width: 44px;
+  height: 38px;
+  border: none;
+  border-left: 1px solid #cbd5e1;
+  background: #f3f4f6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchBox mat-icon {
+  font-size: 18px;
+  color: var(--color-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 4px;
+  background: var(--color-3);
+  color: var(--color-7);
+  font-size: 0.875rem;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background: var(--color-4);
+}
+
+/* ===== Table ===== */
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table thead th {
+  background: #f3f6f9;
+  color: var(--color-1);
+  font-weight: 600;
+  padding: 12px 10px;
+  border: 1px solid var(--color-8);
+  text-align: center; /* ✅ TITULOS CENTRALIZADOS */
+}
+
+/* header clicável */
+.thBtn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* ✅ CENTRALIZA LABEL + ÍCONE */
+  gap: 6px;
+
+  font: inherit;
+  color: inherit;
+}
+
+.thBtn.isSortable {
+  cursor: pointer;
+}
+
+.thBtn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.thLabel {
+  font-weight: 500;
+  line-height: 1;
+}
+
+.thSortIcon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+  line-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================
+   BODY - ALINHAMENTO
+   - padrão: textos à esquerda
+   - exceções: ID/STATUS/AÇÕES centralizados
+========================== */
+
+/* padrão: corpo à esquerda (Nome, Email, CPF, etc.) */
+.table tbody td {
+  padding: 12px 10px;
+  border: 1px solid var(--color-8);
+  text-align: left; /* ✅ TEXTOS À ESQUERDA */
+  color: var(--color-1);
+  white-space: nowrap;
+}
+
+/* ID (primeira coluna) centralizado */
+.table tbody td:first-child {
+  text-align: center;
+}
+
+/* STATUS (penúltima coluna) centralizado */
+.table tbody td:nth-last-child(2) {
+  text-align: center;
+}
+
+/* AÇÕES (última coluna) centralizado */
+.table tbody td:last-child {
+  text-align: center;
+}
+
+/* ===== Badges ===== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-7);
+  line-height: 1;
+}
+
+.badgeSuccess {
+  background: var(--color-5);
+}
+
+.badgeDanger {
+  background: var(--color-6);
+}
+
+/* ===== Actions ===== */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btnLight {
+  background: #f3f6f9;
+  color: var(--color-1);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+  border: none;
+}
+
+.btnLight:hover {
+  background: #e5e7eb;
+}
+
+.btnDanger {
+  background: var(--color-6);
+  border: none;
+  color: var(--color-7);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.btnDanger:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== Empty ===== */
+
+.empty {
+  text-align: center;
+  color: var(--color-2);
+  padding: 16px;
+}
+
+/* ===== Footer / Pagination ===== */
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.tableFooter {
+  font-size: 0.75rem;
+  color: var(--color-1);
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pageBtn {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  border: 1px solid var(--color-8);
+  background: var(--color-7);
+  color: var(--color-2);
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 0 10px;
+}
+
+.pageBtn:hover:enabled {
+  border-color: rgba(37, 99, 235, 0.35);
+  color: var(--color-3);
+}
+
+.pageBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pageBtn.active {
+  background: #2f3b74;
+  border-color: #2f3b74;
+  color: #ffffff;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 720px) {
+  .pageContainer {
+    padding: 12px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .searchBox input {
+    width: 100%;
+  }
+
+  .btnPrimary {
+    width: 100%;
+    height: 40px;
+  }
+
+  .table {
+    min-width: 720px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .btnLight,
+  .btnDanger {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+
+  .footerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pagination {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .pageBtn {
+    min-width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .searchBox button {
+    width: 42px;
+  }
+}

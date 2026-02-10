@@ -1,0 +1,111 @@
+<section class="formPage">
+  <section class="card">
+    <header class="cardHeader">
+      <h2 class="cardTitle">{{ isEdit ? 'Editar Livro' : 'Novo Livro' }}</h2>
+    </header>
+
+    <div class="cardBody">
+      <form class="form" [formGroup]="form" (ngSubmit)="save()">
+
+        <div class="grid">
+          <!-- CODL -->
+          <div class="field">
+            <label class="label" for="codL">Código</label>
+            <input id="codL" class="input" type="number" formControlName="codL" [readonly]="isEdit" [class.readonly]="isEdit" placeholder="(opcional no cadastro)" />
+
+            <p class="help helpError" *ngIf="form.get('codL')?.touched && form.get('codL')?.hasError('pattern')">
+              Código deve ser inteiro.
+            </p>
+            <p class="help helpError" *ngIf="form.hasError('uniqueCodigo')">
+              {{ form.getError('uniqueCodigo') }}
+            </p>
+          </div>
+
+          <!-- TÍTULO -->
+          <div class="field">
+            <label class="label" for="titulo">Título</label>
+            <input id="titulo" class="input" type="text" formControlName="titulo" placeholder="Título do livro" />
+            <p class="help helpError" *ngIf="form.get('titulo')?.touched && form.get('titulo')?.invalid">
+              Título é obrigatório.
+            </p>
+          </div>
+
+          <!-- EDITORA -->
+          <div class="field">
+            <label class="label" for="editora">Editora</label>
+            <input id="editora" class="input" type="text" formControlName="editora" placeholder="Ex: Abril" />
+            <p class="help helpError" *ngIf="form.get('editora')?.touched && form.get('editora')?.invalid">
+              Editora é obrigatória.
+            </p>
+          </div>
+
+          <!-- EDIÇÃO -->
+          <div class="field">
+            <label class="label" for="edicao">Edição</label>
+            <input id="edicao" class="input" type="number" formControlName="edicao" />
+          </div>
+
+          <!-- ANO -->
+          <div class="field">
+            <label class="label" for="anoPublicacao">Ano</label>
+            <input id="anoPublicacao" class="input" type="text" formControlName="anoPublicacao" placeholder="YYYY" />
+            <p class="help helpError" *ngIf="form.get('anoPublicacao')?.touched && form.get('anoPublicacao')?.invalid">
+              Informe um ano válido (4 dígitos).
+            </p>
+          </div>
+
+          <!-- VALOR -->
+          <div class="field">
+            <label class="label" for="valor">Valor</label>
+            <input id="valor" class="input" type="number" step="0.01" formControlName="valor" />
+          </div>
+        </div>
+
+        <!-- AUTORES -->
+        <div class="field" style="margin-top: 12px;">
+          <label class="label">Autores</label>
+          <div class="checkList">
+            <label class="checkCustom" *ngFor="let a of autores">
+              <input type="checkbox" [checked]="autoresSelecionados.has(a.codAu)" (change)="toggleAutor(a.codAu, $any($event.target).checked)" />
+              <span class="box"></span>
+              <span>{{ a.nome }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ASSUNTOS -->
+        <div class="field" style="margin-top: 12px;">
+          <label class="label">Assuntos</label>
+          <div class="checkList">
+            <label class="checkCustom" *ngFor="let s of assuntos">
+              <input type="checkbox" [checked]="assuntosSelecionados.has(s.codAs)" (change)="toggleAssunto(s.codAs, $any($event.target).checked)" />
+              <span class="box"></span>
+              <span>{{ s.descricao }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ATIVO -->
+        <div class="checkRow" style="margin-top: 10px;">
+          <label class="checkCustom">
+            <input type="checkbox" formControlName="ativo" />
+            <span class="box"></span>
+            <span>Ativo</span>
+          </label>
+        </div>
+
+        <!-- AÇÕES -->
+        <div class="actions">
+          <button type="submit" class="btn btnSave" [disabled]="isEdit ? (form.invalid || !form.dirty) : form.invalid" [class.isDisabled]="isEdit ? (form.invalid || !form.dirty) : form.invalid">
+            {{ isEdit ? 'Atualizar' : 'Salvar' }}
+          </button>
+
+          <button type="button" class="btn btnPrimary" (click)="cancel()">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+</section>

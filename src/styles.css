@@ -1,0 +1,104 @@
+/* ================= RESET ================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-weight: normal;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= VARIÁVEIS ================= */
+:root {
+  /* Cores */
+  --color-1: #111827;   /* Texto principal */
+  --color-2: #4b5563;   /* Texto secundário */
+  --color-3: #2563eb;   /* Azul principal */
+  --color-4: #1d4ed8;   /* Azul hover */
+  --color-5: #0ab39c;   /* Verde */
+  --color-6: #f06548;   /* Vermelho */
+  --color-7: #ffffff;   /* Branco */
+  --color-8: #e5e7eb;   /* Cinza claro */
+  --color-9: #405189;   /* Azul institucional */
+
+  /* Containers */
+  --container-desktop: 1700px;
+  --container-laptop: 1200px;
+  --container-tablet: 700px;
+  --container-mobile: 340px;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: 'Poppins';
+  background-color: var(--color-7);
+  color: var(--color-1);
+  overflow-x: hidden;
+}
+
+/* ================= ELEMENTOS BASE ================= */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  outline: none;
+  border: none;
+  background: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ================= SCROLLBAR ================= */
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--color-3);
+  border-radius: 6px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-4);
+}
+
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

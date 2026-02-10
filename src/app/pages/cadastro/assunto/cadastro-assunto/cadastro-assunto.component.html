@@ -1,0 +1,76 @@
+<section class="formPage">
+  <section class="card">
+
+    <header class="cardHeader">
+      <h2 class="cardTitle">
+        {{ isEdit ? 'Editar Assunto' : 'Novo Assunto' }}
+      </h2>
+    </header>
+
+    <div class="cardBody">
+      <form class="form" [formGroup]="form" (ngSubmit)="save()">
+
+        <!-- GRID -->
+        <div class="grid" [class.gridOne]="!isEdit">
+
+          <!-- CÓDIGO (SÓ NO EDIT) -->
+          <div class="field" *ngIf="isEdit">
+            <label class="label" for="codAs">Código</label>
+
+            <input id="codAs" class="input readonly" type="number" formControlName="codAs" readonly />
+          </div>
+
+          <!-- DESCRIÇÃO -->
+          <div class="field">
+            <label class="label" for="descricao">Descrição</label>
+
+            <input id="descricao" class="input" type="text" formControlName="descricao" placeholder="Digite a descrição" autocomplete="off" [attr.maxlength]="DESC_MAX" />
+
+            <!-- contador -->
+            <p class="help">
+              {{ (form.get('descricao')?.value?.length || 0) }}/{{ DESC_MAX }}
+            </p>
+
+            <!-- required -->
+            <p class="help helpError" *ngIf="form.get('descricao')?.touched && form.get('descricao')?.hasError('required')">
+              Descrição é obrigatória.
+            </p>
+
+            <!-- maxlength -->
+            <p class="help helpError" *ngIf="form.get('descricao')?.hasError('maxlength')">
+              Descrição muito grande. Máximo {{ DESC_MAX }} caracteres.
+            </p>
+
+            <!-- duplicada -->
+            <p class="help helpError" *ngIf="form.get('descricao')?.hasError('uniqueDescricao')">
+              {{ form.get('descricao')?.getError('uniqueDescricao') }}
+            </p>
+          </div>
+
+        </div>
+
+        <!-- ATIVO -->
+        <div class="checkRow">
+          <label class="checkCustom">
+            <input type="checkbox" formControlName="ativo" />
+            <span class="box"></span>
+            <span>Ativo</span>
+          </label>
+        </div>
+
+        <!-- AÇÕES -->
+        <div class="actions">
+          <button type="submit" class="btn btnSave" [disabled]="isEdit ? (form.invalid || !form.dirty) : form.invalid" [class.isDisabled]="isEdit ? (form.invalid || !form.dirty) : form.invalid">
+            {{ isEdit ? 'Atualizar' : 'Salvar' }}
+          </button>
+
+          <button type="button" class="btn btnPrimary" (click)="cancel()">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </section>
+</section>
